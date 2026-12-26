@@ -1,0 +1,20 @@
+name: Problem / Problème
+description: Something does not work. / Quelque chose ne fonctionne pas.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your Brewfather or LABAQ address: it is a private key.**
+        **Ne colle jamais ton adresse Brewfather ou LABAQ : c'est une clé privée.**
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant and Brew Board versions / Versions
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect? / Que se passe-t-il, et qu'attendais-tu ?
+    validations:
+      required: true

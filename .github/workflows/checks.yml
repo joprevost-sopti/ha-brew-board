@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          ignore: topics
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install
+        run: |
+          pip install -q pytest-homeassistant-custom-component ruff
+          cd "$(python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent)')"
+          pip install -q -c package_constraints.txt home-assistant-frontend habluetooth bleak bleak-retry-connector \
+            bluetooth-adapters bluetooth-auto-recovery bluetooth-data-tools dbus-fast
+      - run: ruff check .
+      - run: python -m pytest -q
