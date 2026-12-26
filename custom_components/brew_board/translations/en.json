@@ -1,0 +1,210 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Brew Board",
+        "description": "Show what is on tap and what is fermenting. You can add fermenters afterwards.",
+        "data": {
+          "name": "Name",
+          "tap_count": "Number of taps"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Brew Board is already set up."
+    }
+  },
+  "config_subentries": {
+    "tap": {
+      "initiate_flow": {
+        "user": "Add a tap",
+        "reconfigure": "Rename the tap"
+      },
+      "entry_type": "Tap",
+      "step": {
+        "user": {
+          "title": "Add a tap",
+          "data": {
+            "number": "Number",
+            "name": "Name"
+          }
+        },
+        "reconfigure": {
+          "title": "Rename the tap",
+          "data": {
+            "name": "Name"
+          }
+        }
+      },
+      "error": {
+        "number_used": "This number is already used."
+      },
+      "abort": {
+        "too_many_taps": "There is no room for another tap.",
+        "reconfigure_successful": "Changes saved."
+      }
+    },
+    "fermenter": {
+      "initiate_flow": {
+        "user": "Add a fermenter",
+        "reconfigure": "Change the fermenter"
+      },
+      "entry_type": "Fermenter",
+      "step": {
+        "user": {
+          "title": "Add a fermenter",
+          "description": "Choose sensors that already exist in Home Assistant, for example those of the Tilt Hydrometer BLE integration.",
+          "data": {
+            "name": "Name",
+            "gravity_entity": "Gravity sensor",
+            "temperature_entity": "Temperature sensor",
+            "color": "Color",
+            "timeout": "Inactive after",
+            "interval": "Send every",
+            "brewfather_url": "Brewfather Custom Stream address",
+            "labaq_url": "LABAQ address",
+            "tilt_url": "Other address (Tilt app format)"
+          },
+          "data_description": {
+            "gravity_entity": "Specific gravity, for example 1.050.",
+            "timeout": "How long without a reading before the fermenter is shown as inactive.",
+            "brewfather_url": "Optional. Settings, Power-ups, Custom Stream in Brewfather.",
+            "labaq_url": "Optional. Shown in your LABAQ profile.",
+            "tilt_url": "Optional. Any service that accepts what the Tilt app sends, such as a Google Sheet."
+          }
+        },
+        "reconfigure": {
+          "title": "Change the fermenter",
+          "data": {
+            "name": "Name",
+            "gravity_entity": "Gravity sensor",
+            "temperature_entity": "Temperature sensor",
+            "color": "Color",
+            "timeout": "Inactive after",
+            "interval": "Send every",
+            "brewfather_url": "Brewfather Custom Stream address",
+            "labaq_url": "LABAQ address",
+            "tilt_url": "Other address (Tilt app format)"
+          },
+          "data_description": {
+            "gravity_entity": "Specific gravity, for example 1.050.",
+            "timeout": "How long without a reading before the fermenter is shown as inactive.",
+            "brewfather_url": "Optional. Settings, Power-ups, Custom Stream in Brewfather.",
+            "labaq_url": "Optional. Shown in your LABAQ profile.",
+            "tilt_url": "Optional. Any service that accepts what the Tilt app sends, such as a Google Sheet."
+          }
+        }
+      },
+      "error": {
+        "invalid_url": "Enter a full, secure (https) address.",
+        "invalid_brewfather_url": "Enter the Custom Stream address exactly as Brewfather shows it, with its id."
+      },
+      "abort": {
+        "reconfigure_successful": "Changes saved."
+      }
+    }
+  },
+  "entity": {
+    "text": {
+      "beer_name": {
+        "name": "Beer"
+      },
+      "style": {
+        "name": "Style"
+      },
+      "malts": {
+        "name": "Malts"
+      },
+      "hops": {
+        "name": "Hops"
+      }
+    },
+    "number": {
+      "original_gravity": {
+        "name": "Original gravity"
+      },
+      "final_gravity": {
+        "name": "Final gravity"
+      },
+      "ibu": {
+        "name": "IBU"
+      },
+      "srm": {
+        "name": "SRM"
+      },
+      "correction": {
+        "name": "Gravity correction"
+      }
+    },
+    "date": {
+      "kegged": {
+        "name": "Kegged on"
+      }
+    },
+    "button": {
+      "empty": {
+        "name": "Empty the tap"
+      }
+    },
+    "select": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "on_tap": "On tap",
+          "planned": "Planned",
+          "empty": "Empty"
+        }
+      },
+      "glass": {
+        "name": "Glass",
+        "state": {
+          "blonde": "Blonde",
+          "white": "White",
+          "ipa": "IPA",
+          "stout": "Stout",
+          "brown": "Brown",
+          "fruit": "Fruit"
+        }
+      }
+    },
+    "sensor": {
+      "abv": {
+        "name": "Alcohol"
+      },
+      "gravity": {
+        "name": "Gravity"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "brewfather_url": {
+        "name": "Last sent to Brewfather"
+      },
+      "labaq_url": {
+        "name": "Last sent to LABAQ"
+      },
+      "tilt_url": {
+        "name": "Last sent to the other address"
+      }
+    },
+    "binary_sensor": {
+      "active": {
+        "name": "Active"
+      }
+    }
+  },
+  "selector": {
+    "color": {
+      "options": {
+        "red": "Red",
+        "green": "Green",
+        "black": "Black",
+        "purple": "Purple",
+        "orange": "Orange",
+        "blue": "Blue",
+        "yellow": "Yellow",
+        "pink": "Pink"
+      }
+    }
+  }
+}

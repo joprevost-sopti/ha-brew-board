@@ -1,0 +1,210 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Brew Board",
+        "description": "Affiche les bières en fût et celles qui fermentent. Tu pourras ajouter des fermenteurs ensuite.",
+        "data": {
+          "name": "Nom",
+          "tap_count": "Nombre de fûts"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Brew Board est déjà installé."
+    }
+  },
+  "config_subentries": {
+    "tap": {
+      "initiate_flow": {
+        "user": "Ajouter un fût",
+        "reconfigure": "Renommer le fût"
+      },
+      "entry_type": "Fût",
+      "step": {
+        "user": {
+          "title": "Ajouter un fût",
+          "data": {
+            "number": "Numéro",
+            "name": "Nom"
+          }
+        },
+        "reconfigure": {
+          "title": "Renommer le fût",
+          "data": {
+            "name": "Nom"
+          }
+        }
+      },
+      "error": {
+        "number_used": "Ce numéro est déjà utilisé."
+      },
+      "abort": {
+        "too_many_taps": "Il n'y a plus de place pour un autre fût.",
+        "reconfigure_successful": "Changements enregistrés."
+      }
+    },
+    "fermenter": {
+      "initiate_flow": {
+        "user": "Ajouter un fermenteur",
+        "reconfigure": "Modifier le fermenteur"
+      },
+      "entry_type": "Fermenteur",
+      "step": {
+        "user": {
+          "title": "Ajouter un fermenteur",
+          "description": "Choisis des capteurs déjà présents dans Home Assistant, par exemple ceux de l'intégration Tilt Hydrometer BLE.",
+          "data": {
+            "name": "Nom",
+            "gravity_entity": "Capteur de densité",
+            "temperature_entity": "Capteur de température",
+            "color": "Couleur",
+            "timeout": "Inactif après",
+            "interval": "Envoyer toutes les",
+            "brewfather_url": "Adresse Custom Stream de Brewfather",
+            "labaq_url": "Adresse LABAQ",
+            "tilt_url": "Autre adresse (format de l'appli Tilt)"
+          },
+          "data_description": {
+            "gravity_entity": "Densité, par exemple 1.050.",
+            "timeout": "Temps sans lecture avant d'afficher le fermenteur comme inactif.",
+            "brewfather_url": "Facultatif. Settings, Power-ups, Custom Stream dans Brewfather.",
+            "labaq_url": "Facultatif. Affichée dans ton profil LABAQ.",
+            "tilt_url": "Facultatif. Tout service qui accepte ce que l'appli Tilt envoie, comme un tableau Google Sheets."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifier le fermenteur",
+          "data": {
+            "name": "Nom",
+            "gravity_entity": "Capteur de densité",
+            "temperature_entity": "Capteur de température",
+            "color": "Couleur",
+            "timeout": "Inactif après",
+            "interval": "Envoyer toutes les",
+            "brewfather_url": "Adresse Custom Stream de Brewfather",
+            "labaq_url": "Adresse LABAQ",
+            "tilt_url": "Autre adresse (format de l'appli Tilt)"
+          },
+          "data_description": {
+            "gravity_entity": "Densité, par exemple 1.050.",
+            "timeout": "Temps sans lecture avant d'afficher le fermenteur comme inactif.",
+            "brewfather_url": "Facultatif. Settings, Power-ups, Custom Stream dans Brewfather.",
+            "labaq_url": "Facultatif. Affichée dans ton profil LABAQ.",
+            "tilt_url": "Facultatif. Tout service qui accepte ce que l'appli Tilt envoie, comme un tableau Google Sheets."
+          }
+        }
+      },
+      "error": {
+        "invalid_url": "Entre une adresse complète et sécurisée (https).",
+        "invalid_brewfather_url": "Entre l'adresse Custom Stream exactement comme Brewfather l'affiche, avec son id."
+      },
+      "abort": {
+        "reconfigure_successful": "Changements enregistrés."
+      }
+    }
+  },
+  "entity": {
+    "text": {
+      "beer_name": {
+        "name": "Bière"
+      },
+      "style": {
+        "name": "Style"
+      },
+      "malts": {
+        "name": "Malts"
+      },
+      "hops": {
+        "name": "Houblons"
+      }
+    },
+    "number": {
+      "original_gravity": {
+        "name": "Densité initiale"
+      },
+      "final_gravity": {
+        "name": "Densité finale"
+      },
+      "ibu": {
+        "name": "IBU"
+      },
+      "srm": {
+        "name": "SRM"
+      },
+      "correction": {
+        "name": "Correction de densité"
+      }
+    },
+    "date": {
+      "kegged": {
+        "name": "Mise en fût"
+      }
+    },
+    "button": {
+      "empty": {
+        "name": "Vider le fût"
+      }
+    },
+    "select": {
+      "status": {
+        "name": "Statut",
+        "state": {
+          "on_tap": "En fût",
+          "planned": "Planifiée",
+          "empty": "Vide"
+        }
+      },
+      "glass": {
+        "name": "Verre",
+        "state": {
+          "blonde": "Blonde",
+          "white": "Blanche",
+          "ipa": "IPA",
+          "stout": "Stout",
+          "brown": "Brune",
+          "fruit": "Fruitée"
+        }
+      }
+    },
+    "sensor": {
+      "abv": {
+        "name": "Alcool"
+      },
+      "gravity": {
+        "name": "Densité"
+      },
+      "temperature": {
+        "name": "Température"
+      },
+      "brewfather_url": {
+        "name": "Dernier envoi à Brewfather"
+      },
+      "labaq_url": {
+        "name": "Dernier envoi à LABAQ"
+      },
+      "tilt_url": {
+        "name": "Dernier envoi à l'autre adresse"
+      }
+    },
+    "binary_sensor": {
+      "active": {
+        "name": "Actif"
+      }
+    }
+  },
+  "selector": {
+    "color": {
+      "options": {
+        "red": "Rouge",
+        "green": "Vert",
+        "black": "Noir",
+        "purple": "Violet",
+        "orange": "Orange",
+        "blue": "Bleu",
+        "yellow": "Jaune",
+        "pink": "Rose"
+      }
+    }
+  }
+}

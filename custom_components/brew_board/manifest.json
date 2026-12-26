@@ -1,0 +1,17 @@
+{
+  "domain": "brew_board",
+  "name": "Brew Board",
+  "codeowners": ["@joprevost-sopti"],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/joprevost-sopti/ha-brew-board",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/joprevost-sopti/ha-brew-board/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
