@@ -35,6 +35,8 @@ What is on tap, and what is fermenting. [Lire en français](README.fr.md)
 - **Correction**: put the hydrometer in plain water. If it shows 1.004 instead of 1.000, set the correction to -0.004.
 - **Sending** happens every 60 minutes by default and never faster than every 15 minutes. Only fresh readings are sent, and missed ones are not sent later.
 - **"Last sent"** means the service accepted the reading. The service may still ignore it, for example when no batch is linked to the hydrometer.
+- **Tested for real** with LABAQ. Brewfather sending follows its documentation but was only tested against a simulated server. Tell us if it works for you.
+- **Air bubbles** on a hydrometer make the gravity read too high. Spin it gently to release them.
 - **Your addresses are private keys.** They are hidden from the logs and the diagnostics file. Home Assistant stores them unencrypted, like those of other integrations.
 - Alcohol is an estimate: (original gravity - final gravity) x 131.25.
 

@@ -35,6 +35,8 @@ Les bières en fût, et celles qui fermentent. [Read in English](README.md)
 - **Correction** : mets le densimètre dans l'eau du robinet. S'il affiche 1.004 au lieu de 1.000, règle la correction à -0.004.
 - **Les envois** se font toutes les 60 minutes par défaut, et jamais plus vite qu'aux 15 minutes. Seules les lectures récentes partent, et celles qui ont été manquées ne sont pas renvoyées.
 - **« Dernier envoi »** veut dire que le service a accepté la lecture. Il peut quand même l'ignorer, par exemple si aucun brassin n'est relié au densimètre.
+- **Essayé en vrai** avec LABAQ. L'envoi à Brewfather suit leur documentation, mais a seulement été testé avec un faux serveur. Dis-nous s'il fonctionne chez toi.
+- **Des bulles d'air** collées au densimètre font lire une densité trop haute. Fais-le tourner doucement pour les décoller.
 - **Tes adresses sont des clés privées.** Elles sont cachées dans les journaux et le fichier de diagnostic. Home Assistant les garde sans chiffrement, comme celles des autres intégrations.
 - L'alcool est une estimation : (densité initiale - densité finale) x 131,25.
 
