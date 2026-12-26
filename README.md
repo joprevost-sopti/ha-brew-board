@@ -18,7 +18,8 @@ What is on tap, and what is fermenting. [Lire en français](README.fr.md)
 2. Install **Brew Board** and restart Home Assistant.
 3. Open **Settings > Devices & services > Add integration > Brew Board**. Choose how many taps you have.
 4. On the Brew Board page, use **Add a fermenter** if you have a hydrometer.
-5. Add the **Brew Board** card to a dashboard.
+5. Reload your browser page (Ctrl+F5), or close and reopen the app. Otherwise the card shows "Configuration error".
+6. Add the **Brew Board** card to a dashboard.
 
 ## Card
 

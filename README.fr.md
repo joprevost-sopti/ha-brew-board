@@ -18,7 +18,8 @@ Les bières en fût, et celles qui fermentent. [Read in English](README.md)
 2. Installe **Brew Board** et redémarre Home Assistant.
 3. Ouvre **Paramètres > Appareils et services > Ajouter une intégration > Brew Board**. Choisis ton nombre de fûts.
 4. Sur la page de Brew Board, utilise **Ajouter un fermenteur** si tu as un densimètre connecté.
-5. Ajoute la carte **Brew Board** à un tableau de bord.
+5. Recharge la page du navigateur (Ctrl+F5), ou ferme et rouvre l'appli. Sinon, la carte affiche « Erreur de configuration ».
+6. Ajoute la carte **Brew Board** à un tableau de bord.
 
 ## Carte
 
